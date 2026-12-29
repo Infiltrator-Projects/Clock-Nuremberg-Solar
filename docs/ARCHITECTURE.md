@@ -1,3 +1,9 @@
-# Nuremberg Style Solar Clock
+# How the clock works
 
-Location-aware Nuremberg solar clock modelling remains provider-specific. General arithmetic and public clock-resource ABI are sourced from real Common 1.19.81 at a99ef676b0e43c7e645c81756e3fd38be0a54406 and linked as an actual reviewed static archive. Provider-specific leap-year solar accuracy is preserved until Common has an equivalent verified API. Native standalone source package and model fixtures remain required.
+The [entry points](../src/provider.cpp) expose immutable metadata and two callbacks. The provider validates input before calculating a reading. The [formatter](../src/format.hpp) measures the UTF-8 bytes before committing any output. A buffer needs the entire label plus its final zero byte. Failed calls preserve the previous buffer and length.
+
+[Clock rules](../src/clock.hpp) select the next visible transition from the supplied instant. Timers are positive integral milliseconds. All evaluation state is private to the call. There is no heap, file access, global locale or background polling thread.
+
+For each apparent date, estimate local solar noon with two equation-of-time corrections. Round daylight at that instant to the nearest whole hour and limit it to 8–16 hours. Centre the interval on noon. Before dawn, count from the previous date’s scheduled dusk. Search for the first visible change at millisecond resolution.
+
+[The ABI check](../tools/check-elf.sh) fails the build on unexpected exports, imports, shared libraries or startup hooks. The final Debian payload is extracted and tested again.

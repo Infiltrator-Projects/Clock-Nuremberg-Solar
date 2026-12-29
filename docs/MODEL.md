@@ -1,42 +1,19 @@
-# Nuremberg Style Solar Clock — computational and historical model
+# Reading the Nuremberg Style Solar Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `nuremberg-solar` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Nuremberg Style Solar Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Nuremberg Style Solar Clock.so` |
+Round the computed daylight length to the nearest whole hour and restrict the day allocation to 8–16 hours. The rest belongs to night. Both intervals use equal ordinary hours. NUR-LD counts from day start. NUR-LN counts from night start. Scheduled boundaries are centred on apparent noon, not necessarily the exact sunrise and sunset.
 
-## Maintained model
+A calculated daylight length of 13 hours 40 minutes gives a 14-hour day allocation. Day starts at 05:00 and ends at 19:00 apparent solar time. At apparent noon the display is 07:00 NUR-LD. At midnight it is 05:00 NUR-LN.
 
-Location-aware modern sunrise/sunset reconstruction of a Nuremberg-style seasonal clock.
+## Calculation
 
-## Historical scope / fidelity limitation
+For each apparent date, estimate local solar noon with two equation-of-time corrections. Round daylight at that instant to the nearest whole hour and limit it to 8–16 hours. Centre the interval on noon. Before dawn, count from the previous date’s scheduled dusk. Search for the first visible change at millisecond resolution.
 
-**Implemented interpretation:** Nuremberg-style solar reconstruction.
+## Limits
 
-**Fidelity boundary:** Deliberately distinct from the fixed historical Wendetag schedule.
+Requires valid coordinates. Missing solar crossings produce N/A. Invalid location fails. This is a compact modern solar approximation, not a historical Nuremberg clock record. Time zones and daylight saving do not determine the boundaries. The solar model assumes an idealised sea-level horizon and standard depression. Local terrain and weather are not modelled.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+This profile adapts the historical principle of separate day and night counts to the selected location. It deliberately does not reproduce the 1488 civic Wendetag schedule.
 
-The clock owns both its notation and next-visible-tick scheduling. Its output needs valid geographic coordinates; missing/invalid coordinates are unavailable, not an implicit Greenwich location. Undefined solar crossings at extreme latitudes must be reported as unavailable rather than invented.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
