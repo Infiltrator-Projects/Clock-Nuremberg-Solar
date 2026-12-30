@@ -1,3 +1,5 @@
+> These timings describe a prior release. For the current workload see the [benchmark procedure](reference/REBUILD.md).
+
 # Nuremberg Style Solar Clock on Linux x86-64
 
 The released C 1.0.13 module occupied 18,568 bytes. The stripped C++20 1.0.14 portable module occupies 17,600 bytes, a reduction of 5.2%. The trained native module occupies 17,600 bytes on this host. Both builds have zero dynamic imports and zero required libraries.

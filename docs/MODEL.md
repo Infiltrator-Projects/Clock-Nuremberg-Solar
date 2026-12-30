@@ -1,19 +1,7 @@
-# Reading the Nuremberg Style Solar Clock
+# Nuremberg Style Solar Clock · model
 
-Round the computed daylight length to the nearest whole hour and restrict the day allocation to 8–16 hours. The rest belongs to night. Both intervals use equal ordinary hours. NUR-LD counts from day start. NUR-LN counts from night start. Scheduled boundaries are centred on apparent noon, not necessarily the exact sunrise and sunset.
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-A calculated daylight length of 13 hours 40 minutes gives a 14-hour day allocation. Day starts at 05:00 and ends at 19:00 apparent solar time. At apparent noon the display is 07:00 NUR-LD. At midnight it is 05:00 NUR-LN.
+This adaptation of the Great Clock transfers its two equal-hour counters to an arbitrary site. An idealised rounded solar day takes the place of fixed civic turning dates. The result depends on season and latitude.
 
-## Calculation
-
-For each apparent date, estimate local solar noon with two equation-of-time corrections. Round daylight at that instant to the nearest whole hour and limit it to 8–16 hours. Centre the interval on noon. Before dawn, count from the previous date’s scheduled dusk. Search for the first visible change at millisecond resolution.
-
-## Limits
-
-Requires valid coordinates. Missing solar crossings produce N/A. Invalid location fails. This is a compact modern solar approximation, not a historical Nuremberg clock record. Time zones and daylight saving do not determine the boundaries. The solar model assumes an idealised sea-level horizon and standard depression. Local terrain and weather are not modelled.
-
-## Background
-
-This profile adapts the historical principle of separate day and night counts to the selected location. It deliberately does not reproduce the 1488 civic Wendetag schedule.
-
-The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
+Compute apparent phase and local day number. For a local date j let mean noon fraction m=0.5−longitude/360. Starting at f=m, replace f by m−E(j+f)/1440 twice. Normalise date and fraction before evaluating each E. At the resulting noon use altitude −0.833°. Clamp the cosine to [−0.5,0.5] for the allocation and round 2acos(c) in degrees divided by 15 to the nearest whole hour, halves up. This yields L=8…16. At the actual instant separately reject a missing crossing. Define a=1800(24−L). Subtract a during daytime, subtract 86400−a after dusk and add yesterday’s a before dawn.

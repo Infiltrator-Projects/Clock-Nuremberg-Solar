@@ -1,3 +1,5 @@
+> Historical record from an earlier revision. Its test paths, dependencies and results belong to that revision. See the [current reference and test scope](reference/COVERAGE.md).
+
 # Review of 1.0.13
 
 Apparent noon establishes a single whole-hour allocation for each local date. Before dawn the reading counts from the previous date’s scheduled dusk. This removes half-hour jumps within a period. Short output buffers remain intact and polar recovery wakes at the first available millisecond.
