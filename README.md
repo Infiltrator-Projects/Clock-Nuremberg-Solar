@@ -2,9 +2,9 @@
 
 This adaptation of the Great Clock transfers its two equal-hour counters to an arbitrary site. An idealised rounded solar day takes the place of fixed civic turning dates. The result depends on season and latitude.
 
-The InfiltratorOS clock resource `nuremberg-solar` implements the rules in the [Nuremberg Style Solar Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
+The InfiltratorOS clock resource `nuremberg-solar` implements the rules in the [Nuremberg Style Solar Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure and tests.
 
-- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
+- [History, cultural use and regional variants](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
 - [Source history](SOURCE.md)
 
 ## Build and verify
