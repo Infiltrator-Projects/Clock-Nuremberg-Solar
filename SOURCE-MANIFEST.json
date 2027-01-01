@@ -32,8 +32,8 @@
   ],
   "runtime_dependencies": [],
   "installed_files": [
-    "/System/Resources/Clocks/Nuremberg Style Solar Clock.so",
-    "/System/Resources/Documentation/Clock-Nuremberg-Solar.pdf"
+    "/System/Libraries/Clocks/Nuremberg Style Solar.so",
+    "/System/Resources/Manuals/Clocks/Nuremberg Style Solar.pdf"
   ],
   "source_origin": "8d60662114e3052380f6f88ad3cacd9732ae7131"
 }

@@ -23,3 +23,7 @@ The portable resource is `build/Nuremberg Style Solar Clock.so`. Use `make deb` 
 ## Model boundary
 
 An unavailable horizon gives N/A NUR. Clipping the allocation alone would wrongly invent a reading during a polar interval. These synthetic turning dates have no claim to be a historical civic table.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Nuremberg Style Solar.so` and `/System/Resources/Manuals/Clocks/Nuremberg Style Solar.pdf`. The package identifier remains `clock-nuremberg-solar`.
